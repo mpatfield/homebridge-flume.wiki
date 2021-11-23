@@ -4,7 +4,7 @@
 
 Configuration sample:
 
-```
+```json
 {
   "name": "Flume Water Monitor",
   "username": "user@domain.com",
