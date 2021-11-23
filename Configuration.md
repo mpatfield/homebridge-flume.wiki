@@ -1,32 +1,37 @@
-# homebridge-flume
-
-# Configuration
-
-Configuration sample:
+## Configuration Sample
 
 ```json
 {
-  "name": "Flume Water Monitor",
+  "name": "Flume",
   "username": "user@domain.com",
   "password": "password",
-  "client_id": "12345678901234567890",
-  "client_secret": "1234567890",
+  "clientId": "1234567890ABCD",
+  "clientSecret": "1234567890ABCDEFGHIJ",
   "refreshInterval": 1,
   "threshold": 0.1,
+  "disableDeviceLogging": false,
+  "debug": false,
+  "disablePlugin": false,
   "platform": "Flume"
 }
 ```
 
-Fields:
+## Required Fields
 
-- "username": Your username for accessing the Flume site at https://portal.flumetech.com/ (required)
-- "password": Your password for accessing the Flume site (required)
-- "client_id": Your Client ID for API access, found in Settings on the Flume site (required)
-- "client_secret": Your Client Secret for API access, found in Settings on the Flume site (required)
-- "refreshInterval": Number of minutes between updates. Defaults to 1 minute. API has a cap of 120 calls per hour. (optional)
-- "threshold": Set to ignore a steady water draw below this value. Defaults to zero (0.0) gallons. (optional)
+- `username` - Your Flume username
+- `password` - Your Flume password
+- `clientId` - Your Flume Client ID, found at [https://portal.flumetech.com](https://portal.flumetech.com).
+- `clientSecret` - Your Flume Client Secret, found at [https://portal.flumetech.com](https://portal.flumetech.com).
 
-# Retrieving API Login Credentials
+## Optional Fields
 
-You'll need to get your API Access Client ID and Client Secret from Flume's site at https://portal.flumetech.com/
-This guide offers the steps to take: https://flumetech.readme.io/reference#accessing-the-api
+- `refreshInterval` - Number of minutes between updates. Must be `1` or more.
+- `threshold` - Ignore a steady water draw below this value in gallons per refresh interval. Must be `0` or more.
+- `disableDeviceLogging` - Global logging setting for accessory status changes. If true then accessory status changes will not be logged.
+- `debug` - Global logging setting for the plugin. If true then debug information will be added to the log.
+- `disablePlugin` - If true, the plugin will remove all accessories and not load the plugin on restart.
+
+## Retrieving Client ID & Secret
+
+- You'll need to get your API Access Client ID and Client Secret from the Flume website at [https://portal.flumetech.com](https://portal.flumetech.com).
+- This guide offers the steps to take - [https://flumetech.readme.io/reference#accessing-the-api](https://flumetech.readme.io/reference#accessing-the-api).
